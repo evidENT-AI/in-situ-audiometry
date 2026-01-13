@@ -1,0 +1,17 @@
+name: in_situ_pta
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy>=1.24
+  - pandas>=2.0
+  - scipy>=1.10
+  - matplotlib>=3.7
+  - seaborn>=0.12
+  - scikit-learn>=1.2
+  - statsmodels>=0.14
+  - pingouin>=0.5  # For statistical tests
+  - pip
+  - pip:
+    - osfclient  # For OSF data download
