@@ -2,6 +2,70 @@
 
 Items required to complete the manuscript pilot data section and prepare for Stage 2.
 
+## HIGH PRIORITY - NHANES-Informed Prior Integration
+
+### Prior System for In-Situ Testing
+
+- [ ] Import prior module from in-silico-audiometry
+  - [ ] Install in-silico-audiometry as package dependency
+  - [ ] Verify prior API access: `get_prior(age, sex, covariates)`
+  - [ ] Test prior generation with sample participant data
+
+### Covariate Collection (AHEAD Questionnaire Mapping)
+
+- [ ] Map AHEAD questionnaire fields to NHANES variables
+  - [ ] Age, sex → RIDAGEYR, RIAGENDR (direct mapping)
+  - [ ] Noise exposure (Q21) → AUQ occupational noise
+  - [ ] Tinnitus (Q18) → AUQ191
+  - [ ] Diabetes/metabolic (Q32) → DIQ
+  - [ ] Cardiovascular (Q32) → BPQ/MCQ
+  - [ ] Self-reported hearing (Q9-17) → AUQ054
+
+- [ ] Create covariate extraction function
+  - [ ] `extract_covariates(questionnaire_responses)` → covariate dict
+  - [ ] Handle missing/unclear responses gracefully
+  - [ ] Log covariate completeness per participant
+
+### Tympanometry Integration
+
+- [ ] Implement tympanogram classification
+  - [ ] Type A: Normal (peak pressure -100 to +50 daPa, compliance 0.3-1.6 ml)
+  - [ ] Type B: Flat (no identifiable peak)
+  - [ ] Type C: Negative pressure (peak < -100 daPa)
+
+- [ ] Connect tympanometry output to prior selection
+  - [ ] Parse tympanometry device output
+  - [ ] Classify tympanogram type
+  - [ ] Pass type to prior constructor
+
+### Real-Time Prior Construction
+
+- [ ] Implement participant-specific prior workflow
+  1. [ ] Participant completes demographics questionnaire
+  2. [ ] Participant completes hearing history questionnaire
+  3. [ ] Tympanometry performed
+  4. [ ] Covariates extracted automatically
+  5. [ ] Prior constructed in real-time
+  6. [ ] Bayesian procedure initialized with personalised prior
+
+- [ ] Create prior visualization for clinician review
+  - [ ] Display expected threshold distribution per frequency
+  - [ ] Show which covariates influenced the prior
+  - [ ] Allow clinician override if needed
+
+### Validation During Pilot
+
+- [ ] Track prior accuracy during pilot testing
+  - [ ] Record initial prior mean ± SD at each frequency
+  - [ ] Compare to final estimated thresholds
+  - [ ] Calculate prior-posterior convergence metrics
+
+- [ ] Document covariate effects observed
+  - [ ] Which covariates most influenced priors
+  - [ ] Correlation between prior shift and threshold accuracy
+
+---
+
 ## Data Preparation
 
 ### Pilot Data Entry (OneDrive)
